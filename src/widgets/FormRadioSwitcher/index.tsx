@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import DynamicForm, { FieldConfig } from "../../components/DynamicForm/DynamicForm";
+import DynamicForm from "../../components/DynamicForm/DynamicForm";
 import clsx from "clsx";
+import { FieldConfig } from "@/src/lib/types";
 
-
-
-export type TabSpec = { key: string; label: string; fields: FieldConfig[] };
 
 export default function FormTabs({
   groups,

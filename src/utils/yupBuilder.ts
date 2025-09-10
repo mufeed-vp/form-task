@@ -1,5 +1,5 @@
 import * as Yup from "yup";
-import { FieldConfig } from "../components/DynamicForm/DynamicForm";
+import { FieldConfig } from "../lib/types";
 
 export function buildValidationSchema(fields: FieldConfig[]) {
   const shape: Record<string, any> = {};

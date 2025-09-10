@@ -1,5 +1,5 @@
+import { FieldConfig } from "../lib/types";
 
-import { FieldConfig } from "../components/DynamicForm/DynamicForm";
 
 export const plateDetailsFields: FieldConfig[] = [
   {

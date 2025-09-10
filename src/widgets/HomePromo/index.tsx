@@ -4,15 +4,7 @@ import { Card, CardContent } from "@/src/components/ui/card";
 import Link from "next/link";
 import * as LucideIcons from "lucide-react";
 import { ComponentType } from "react";
-
-type HomePromoItem = {
-  footerId: string;
-  column: number;
-  title: string;
-  value: string;
-  icon: string;
-  url: string;
-};
+import { HomePromoItem } from "@/src/lib/types";
 
 
 export function HomePromo() {
