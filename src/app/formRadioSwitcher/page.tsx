@@ -29,7 +29,7 @@ export default function FinesPage() {
       <div className="max-w-3xl mx-auto w-full p-5 md:p-10 shadow-lg rounded-xl bg-white">
       <h1 className="text-2xl font-semibold text-center">Example: Same Payment Form in Radio Mode </h1>
       <p className="text-slate-600 mt-2 mb-4 text-center">
-        This page demonstrates the dynamic form functionality. The form fields are shared with the Fines Inquiry & Payment page, and field values are auto-filled when the same names are used. This setup was created to test and validate the dynamic form behavior.
+        This page showcases dynamic form functionality. Fields shared with the Fines Inquiry & Payment page auto-fill when names match, enabling testing of dynamic form behavior.
       </p>
 
     <FormRadioSwitcher
