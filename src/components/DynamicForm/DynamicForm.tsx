@@ -42,14 +42,22 @@ export default function DynamicForm({
       validationSchema={validationSchema}
       enableReinitialize
       onSubmit={(vals) => {
-        setMany(vals); 
+        const syncedVals = fields.reduce<Record<string, any>>((acc, f) => {
+          if (f.sync !== false && f.name in vals) {
+            acc[f.name] = vals[f.name];
+          }
+          return acc;
+        }, {});
+
+        setMany(syncedVals); 
+        // setMany(vals); 
         onSubmit?.(vals);
       }}
     >
       {({ values, setFieldValue, handleChange }) => {
         const onAnyChange = (name: string, value: any, fieldSync: boolean = true) => {
           setFieldValue(name, value);
-          if (fieldSync) setValue(name, value);
+          if (fieldSync) {setValue(name, value);}
           // setValue(name, value);
           onChange?.({ ...values, [name]: value });
         };

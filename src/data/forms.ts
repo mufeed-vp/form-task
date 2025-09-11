@@ -78,7 +78,7 @@ export const captchaFields: FieldConfig[] = [
 
 export const exampleDetailsFields: FieldConfig[] = [
   { name: "hasTicket", label: "Do yoy have a Ticket?", type: "checkbox" , props: { className: "h-4 w-4 mr-2"} },
-  { name: "ticketNo", label: "Ticket No", type: "text", required: true, props: { placeholder: "Enter ticket no" }, showIf: (values) => values.hasTicket === true, },
+  { name: "ticketNo", label: "Ticket No", type: "text", props: { placeholder: "Enter ticket no" }, showIf: (values) => values.hasTicket === true, },
   {
     name: "plateNo",
     label: "Plate No",
@@ -87,6 +87,20 @@ export const exampleDetailsFields: FieldConfig[] = [
     props: { placeholder: "Enter plate no" },
     validation: { required: true, matches: "^[A-Za-z0-9-]+$", matchesMessage: "Only letters/numbers/-" },
   },
+  {
+    name: "description",
+    label: "Description",
+    type: "text",
+    required: true,
+    props: { placeholder: "Enter description (not auto-filled)" },
+    validation: { required: true, requiredMessage: "Description is required" },
+    sync: false
+  },
+];
+
+export const byDemoDetailsFields: FieldConfig[] = [
+  { name: "hasTicket", label: "Do yoy have a Ticket?", type: "checkbox" , props: { className: "h-4 w-4 mr-2"} },
+  { name: "ticketNo", label: "Ticket No", type: "text", props: { placeholder: "Enter ticket no" }, showIf: (values) => values.hasTicket === true, },
   {
     name: "description",
     label: "Description",

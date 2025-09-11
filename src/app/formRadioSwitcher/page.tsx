@@ -5,11 +5,10 @@ import FormTabs from "@/src/widgets/FormTabs";
 import ReCAPTCHA from "react-google-recaptcha";
 import {
   plateDetailsFields,
-  tcNoFields,
   licenceFields,
   exampleDetailsFields,
-  ticketFields,
-  captchaFields,
+  byDemoDetailsFields,
+
 } from "@/src/data/forms";
 import Link from "next/link";
 import FormRadioSwitcher from "@/src/widgets/FormRadioSwitcher";
@@ -38,7 +37,7 @@ export default function FinesPage() {
             { key: "byPlate", label: "By Plate", fields: plateDetailsFields },
             { key: "byLicence", label: "By Licence", fields: licenceFields },
             { key: "DemoFields", label: "Demo Feilds", fields: exampleDetailsFields },
-            { key: "byDemoFields", label: "By Demo Feilds", fields: exampleDetailsFields },
+            { key: "byDemoFields", label: "By Demo Feilds", fields: byDemoDetailsFields },
           ]}
           legend="Choose inquiry type"
           onSubmit={(vals, key) => handleSubmit(vals, key)}
