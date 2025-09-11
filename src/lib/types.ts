@@ -46,6 +46,7 @@ export type FieldConfig = {
   };
   showIf?: (values: Record<string, any>) => boolean;
   readOnly?: boolean;
+  sync?: boolean;
 };
 
 export type DynamicFormProps = {

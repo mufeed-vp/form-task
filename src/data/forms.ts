@@ -8,7 +8,7 @@ export const plateDetailsFields: FieldConfig[] = [
     type: "text",
     required: true,
     props: { placeholder: "Enter plate no" },
-    validation: { required: true, matches: "^[A-Za-z0-9-]+$", matchesMessage: "Only letters/numbers/-" }
+    validation: { required: true, matches: "^[A-Za-z0-9-]+$", matchesMessage: "Only letters/numbers/-" },
   },
   {
     name: "plateSource",
@@ -42,7 +42,7 @@ export const plateDetailsFields: FieldConfig[] = [
 
 export const tcNoFields: FieldConfig[] = [
   { name: "tcNo", label: "T.C. No.", type: "text", required: true, props: { placeholder: "Enter T.C. number" } },
-  { name: "plateNo", label: "Plate No (if known)", type: "text", props: { placeholder: "Optional" } },
+  { name: "plateNo", label: "Plate No", type: "text", props: { placeholder: "Optional" } },
 ];
 
 export const licenceFields: FieldConfig[] = [
@@ -57,7 +57,7 @@ export const licenceFields: FieldConfig[] = [
 ];
 
 export const ticketFields: FieldConfig[] = [
-  { name: "ticketNo", label: "Ticket No", type: "text", required: true },
+  { name: "ticketNo", label: "Ticket No", type: "text", required: true, props: { placeholder: "Enter ticket no" }},
   { name: "plateNo", label: "Plate No", type: "text" }, 
 ];
 
@@ -73,5 +73,27 @@ export const captchaFields: FieldConfig[] = [
       { label: "Calendar", value: "calendar" },
     ],
     validation: { required: true, requiredMessage: "Please select a captcha image" },
+  },
+];
+
+export const exampleDetailsFields: FieldConfig[] = [
+  { name: "hasTicket", label: "Do yoy have a Ticket?", type: "checkbox" , props: { className: "h-4 w-4 mr-2"} },
+  { name: "ticketNo", label: "Ticket No", type: "text", required: true, props: { placeholder: "Enter ticket no" }, showIf: (values) => values.hasTicket === true, },
+  {
+    name: "plateNo",
+    label: "Plate No",
+    type: "text",
+    required: true,
+    props: { placeholder: "Enter plate no" },
+    validation: { required: true, matches: "^[A-Za-z0-9-]+$", matchesMessage: "Only letters/numbers/-" },
+  },
+  {
+    name: "description",
+    label: "Description",
+    type: "text",
+    required: true,
+    props: { placeholder: "Enter description (not auto-filled)" },
+    validation: { required: true, requiredMessage: "Description is required" },
+    sync: false
   },
 ];

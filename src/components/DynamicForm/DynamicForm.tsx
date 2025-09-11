@@ -47,9 +47,10 @@ export default function DynamicForm({
       }}
     >
       {({ values, setFieldValue, handleChange }) => {
-        const onAnyChange = (name: string, value: any) => {
+        const onAnyChange = (name: string, value: any, fieldSync: boolean = true) => {
           setFieldValue(name, value);
-          setValue(name, value);
+          if (fieldSync) setValue(name, value);
+          // setValue(name, value);
           onChange?.({ ...values, [name]: value });
         };
 
@@ -83,7 +84,7 @@ export default function DynamicForm({
                       <input
                         {...field}
                         type={f.type}
-                        onChange={(e) => onAnyChange(f.name, e.target.value)}
+                        onChange={(e) => onAnyChange(f.name, e.target.value, f.sync !== false)}
                         className={clsx(
                           "border rounded-lg px-3 py-2 outline-none focus:ring w-full",
                           f.props?.className
@@ -99,7 +100,7 @@ export default function DynamicForm({
                     {({ field }: any) => (
                       <textarea
                         {...field}
-                        onChange={(e) => onAnyChange(f.name, e.target.value)}
+                        onChange={(e) => onAnyChange(f.name, e.target.value, f.sync !== false)}
                         className={clsx(
                           "border rounded-lg px-3 py-2 outline-none focus:ring w-full min-h-[100px]",
                           f.props?.className
@@ -115,7 +116,7 @@ export default function DynamicForm({
                     {({ field }: any) => (
                       <select
                         {...field}
-                        onChange={(e) => onAnyChange(f.name, e.target.value)}
+                        onChange={(e) => onAnyChange(f.name, e.target.value, f.sync !== false)}
                         className={clsx(
                           "border rounded-lg px-3 py-2 outline-none focus:ring w-full",
                           f.props?.className
@@ -144,7 +145,7 @@ export default function DynamicForm({
                           name={f.name}
                           value={o.value}
                           checked={values[f.name] === o.value}
-                          onChange={() => onAnyChange(f.name, o.value)}
+                          onChange={() => onAnyChange(f.name, o.value, f.sync !== false)}
                           {...f.props}
                         />
                         <span>{o.label}</span>
@@ -160,7 +161,7 @@ export default function DynamicForm({
                         <input
                           type="checkbox"
                           checked={Boolean(field.value)}
-                          onChange={(e) => onAnyChange(f.name, e.target.checked)}
+                          onChange={(e) => onAnyChange(f.name, e.target.checked, f.sync !== false)}
                           {...f.props}
                         />
                       )}
